@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Ultra-minimal cat: circle body, triangle ears, dot eyes -->
+  <style>
+    .cat-body { fill: #FFB347; }
+    .cat-ear { fill: #FF9933; }
+    .cat-face { fill: #333; }
+    .cat-nose { fill: #FF6B6B; }
+    .cat-whisker { stroke: #333; stroke-width: 1; fill: none; }
+  </style>
+  
+  <!-- Body (rounded rectangle) -->
+  <rect class="cat-body" x="12" y="24" width="40" height="32" rx="16" ry="16"/>
+  
+  <!-- Head (circle) -->
+  <circle class="cat-body" cx="32" cy="22" r="18"/>
+  
+  <!-- Ears (triangles) -->
+  <polygon class="cat-ear" points="18,12 14,4 24,10"/>
+  <polygon class="cat-ear" points="46,12 50,4 40,10"/>
+  
+  <!-- Inner ears -->
+  <polygon fill="#FFCC99" points="18,11 16,6 22,10"/>
+  <polygon fill="#FFCC99" points="46,11 48,6 42,10"/>
+  
+  <!-- Eyes -->
+  <circle class="cat-face" cx="25" cy="20" r="3"/>
+  <circle class="cat-face" cx="39" cy="20" r="3"/>
+  
+  <!-- Eye shine -->
+  <circle fill="#FFF" cx="26" cy="19" r="1"/>
+  <circle fill="#FFF" cx="40" cy="19" r="1"/>
+  
+  <!-- Nose -->
+  <ellipse class="cat-nose" cx="32" cy="26" rx="2.5" ry="2"/>
+  
+  <!-- Mouth -->
+  <path class="cat-whisker" d="M32,28 Q32,32 29,32"/>
+  <path class="cat-whisker" d="M32,28 Q32,32 35,32"/>
+  
+  <!-- Whiskers -->
+  <line class="cat-whisker" x1="10" y1="24" x2="20" y2="26"/>
+  <line class="cat-whisker" x1="10" y1="28" x2="20" y2="28"/>
+  <line class="cat-whisker" x1="44" y1="26" x2="54" y2="24"/>
+  <line class="cat-whisker" x1="44" y1="28" x2="54" y2="28"/>
+</svg>

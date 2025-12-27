@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Ultra-minimal blob: organic oval shape with simple face -->
+  <style>
+    .blob-body { fill: #E8A0E8; }
+    .blob-shadow { fill: #D070D0; }
+    .blob-face { fill: #333; }
+    .blob-cheek { fill: #FFB6C1; opacity: 0.6; }
+  </style>
+  
+  <!-- Shadow/base -->
+  <ellipse class="blob-shadow" cx="32" cy="54" rx="20" ry="6"/>
+  
+  <!-- Main blob body (slightly irregular ellipse) -->
+  <ellipse class="blob-body" cx="32" cy="36" rx="24" ry="20"/>
+  
+  <!-- Highlight bubble -->
+  <ellipse fill="#F0C0F0" cx="22" cy="28" rx="6" ry="4" opacity="0.5"/>
+  
+  <!-- Eyes -->
+  <ellipse class="blob-face" cx="24" cy="34" rx="4" ry="5"/>
+  <ellipse class="blob-face" cx="40" cy="34" rx="4" ry="5"/>
+  
+  <!-- Eye shine -->
+  <circle fill="#FFF" cx="25" cy="32" r="1.5"/>
+  <circle fill="#FFF" cx="41" cy="32" r="1.5"/>
+  
+  <!-- Smile -->
+  <path fill="none" stroke="#333" stroke-width="2" stroke-linecap="round" 
+        d="M26,44 Q32,50 38,44"/>
+  
+  <!-- Cheeks -->
+  <ellipse class="blob-cheek" cx="18" cy="40" rx="4" ry="3"/>
+  <ellipse class="blob-cheek" cx="46" cy="40" rx="4" ry="3"/>
+</svg>

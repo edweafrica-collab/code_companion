@@ -1,0 +1,278 @@
+/* ========================================
+   CodeCompanion - Pet Overlay Styles
+   Injected into Shadow DOM
+   ======================================== */
+
+/* CSS Custom Properties */
+:host {
+  --cc-primary: #5D5FEF;
+  --cc-secondary: #FF6B6B;
+  --cc-bg: #FFFFFF;
+  --cc-text: #333333;
+  --cc-shadow: rgba(0, 0, 0, 0.15);
+  --cc-transition: 0.3s ease;
+}
+
+/* ========================================
+   Container - allows click-through
+   ======================================== */
+.cc-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* ========================================
+   Pet Wrapper - draggable element
+   ======================================== */
+.cc-pet-wrapper {
+  position: absolute;
+  pointer-events: auto;
+  cursor: grab;
+  user-select: none;
+  transition: opacity var(--cc-transition), transform var(--cc-transition);
+}
+
+.cc-pet-wrapper:active {
+  cursor: grabbing;
+}
+
+.cc-pet-wrapper.hidden {
+  display: none;
+}
+
+/* Ghost mode - semi-transparent when hovering */
+.cc-pet-wrapper.ghost {
+  opacity: 0.2;
+}
+
+/* ========================================
+   Pet SVG Container
+   ======================================== */
+.cc-pet {
+  width: 64px;
+  height: 64px;
+  filter: drop-shadow(2px 4px 6px var(--cc-shadow));
+  transition: transform var(--cc-transition);
+}
+
+/* Hover effect */
+.cc-pet-wrapper:hover .cc-pet {
+  transform: scale(1.05);
+}
+
+/* ========================================
+   State Animations
+   ======================================== */
+
+/* IDLE - Gentle float */
+.cc-pet-wrapper[data-state="idle"] .cc-pet {
+  animation: cc-float 3s ease-in-out infinite;
+}
+
+@keyframes cc-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+/* INTERACT - Bounce and spin */
+.cc-pet-wrapper[data-state="interact"] .cc-pet {
+  animation: cc-bounce 0.5s ease-out;
+}
+
+@keyframes cc-bounce {
+  0% { transform: scale(1) rotate(0deg); }
+  25% { transform: scale(1.2) rotate(-10deg); }
+  50% { transform: scale(0.9) rotate(10deg); }
+  75% { transform: scale(1.1) rotate(-5deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+/* INTERACT (double-click) - Rainbow + bigger bounce */
+.cc-pet-wrapper[data-state="interact"].special .cc-pet {
+  animation: cc-special 0.8s ease-out;
+}
+
+@keyframes cc-special {
+  0% { transform: scale(1) rotate(0deg); filter: drop-shadow(2px 4px 6px var(--cc-shadow)) hue-rotate(0deg); }
+  25% { transform: scale(1.3) rotate(-15deg); filter: drop-shadow(2px 4px 10px var(--cc-secondary)) hue-rotate(90deg); }
+  50% { transform: scale(0.8) rotate(15deg); filter: drop-shadow(2px 4px 10px var(--cc-primary)) hue-rotate(180deg); }
+  75% { transform: scale(1.15) rotate(-5deg); filter: drop-shadow(2px 4px 10px var(--cc-secondary)) hue-rotate(270deg); }
+  100% { transform: scale(1) rotate(0deg); filter: drop-shadow(2px 4px 6px var(--cc-shadow)) hue-rotate(360deg); }
+}
+
+/* FOCUSED - Still, slightly dimmed */
+.cc-pet-wrapper[data-state="focused"] .cc-pet {
+  animation: none;
+  opacity: 0.6;
+  transform: scale(0.9);
+}
+
+/* SLEEPING - Gentle breathing */
+.cc-pet-wrapper[data-state="sleeping"] .cc-pet {
+  animation: cc-sleep 4s ease-in-out infinite;
+  opacity: 0.5;
+}
+
+@keyframes cc-sleep {
+  0%, 100% { transform: scale(0.95); }
+  50% { transform: scale(1); }
+}
+
+/* ========================================
+   Settings Gear
+   ======================================== */
+.cc-settings-btn {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 24px;
+  height: 24px;
+  background: var(--cc-bg);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px var(--cc-shadow);
+  transition: transform var(--cc-transition), background var(--cc-transition);
+  pointer-events: auto;
+}
+
+.cc-settings-btn:hover {
+  transform: rotate(90deg);
+  background: var(--cc-primary);
+}
+
+.cc-settings-btn:hover svg {
+  fill: white;
+}
+
+.cc-settings-btn svg {
+  width: 14px;
+  height: 14px;
+  fill: var(--cc-text);
+  transition: fill var(--cc-transition);
+}
+
+/* ========================================
+   Settings Menu
+   ======================================== */
+.cc-settings-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  margin-top: 8px;
+  background: var(--cc-bg);
+  border-radius: 12px;
+  box-shadow: 0 4px 20px var(--cc-shadow);
+  padding: 12px;
+  min-width: 180px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: all var(--cc-transition);
+  pointer-events: auto;
+}
+
+.cc-settings-menu.open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.cc-settings-title {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--cc-text);
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #eee;
+}
+
+/* ========================================
+   Settings Controls
+   ======================================== */
+.cc-control {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 13px;
+  color: var(--cc-text);
+}
+
+.cc-control:last-child {
+  margin-bottom: 0;
+}
+
+/* Toggle Switch */
+.cc-toggle {
+  position: relative;
+  width: 40px;
+  height: 22px;
+  background: #ddd;
+  border-radius: 11px;
+  cursor: pointer;
+  transition: background var(--cc-transition);
+}
+
+.cc-toggle.active {
+  background: var(--cc-primary);
+}
+
+.cc-toggle::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 1px 3px var(--cc-shadow);
+  transition: left var(--cc-transition);
+}
+
+.cc-toggle.active::after {
+  left: 20px;
+}
+
+/* Pet Selection */
+.cc-pet-select {
+  display: flex;
+  gap: 8px;
+}
+
+.cc-pet-option {
+  width: 36px;
+  height: 36px;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  padding: 4px;
+  background: #f5f5f5;
+  transition: all var(--cc-transition);
+}
+
+.cc-pet-option:hover {
+  background: #e5e5e5;
+}
+
+.cc-pet-option.selected {
+  border-color: var(--cc-primary);
+  background: #EEF0FF;
+}
+
+.cc-pet-option img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
