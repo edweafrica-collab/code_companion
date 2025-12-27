@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Chicken - Plump body with head-bob animation support -->
+  <style>
+    .chicken-body { fill: #FFF5E6; }
+    .chicken-accent { fill: #F5DEB3; }
+    .chicken-comb { fill: #E74C3C; }
+    .chicken-beak { fill: #F39C12; }
+    .chicken-feet { fill: #E67E22; }
+    .chicken-eye { fill: #333; }
+    .chicken-tail { fill: #8B4513; }
+  </style>
+  
+  <!-- Shadow -->
+  <ellipse fill="rgba(0,0,0,0.1)" cx="32" cy="58" rx="18" ry="4"/>
+  
+  <!-- Tail feathers -->
+  <ellipse class="chicken-tail" cx="52" cy="34" rx="5" ry="8" transform="rotate(30 52 34)"/>
+  <ellipse fill="#A0522D" cx="54" cy="38" rx="4" ry="6" transform="rotate(40 54 38)"/>
+  
+  <!-- Feet -->
+  <rect class="chicken-feet" x="22" y="52" width="6" height="6" rx="2"/>
+  <rect class="chicken-feet" x="36" y="52" width="6" height="6" rx="2"/>
+  <path class="chicken-feet" d="M20,58 L24,54 L28,58 L32,54 L30,58 L26,62 L22,58 Z"/>
+  <path class="chicken-feet" d="M34,58 L38,54 L42,58 L46,54 L44,58 L40,62 L36,58 Z"/>
+  
+  <!-- Body -->
+  <ellipse class="chicken-body" cx="32" cy="42" rx="20" ry="16"/>
+  <ellipse fill="#FFFAF0" cx="32" cy="45" rx="14" ry="10" opacity="0.8"/>
+  
+  <!-- Wings -->
+  <ellipse class="chicken-accent" cx="14" cy="40" rx="6" ry="12"/>
+  <ellipse class="chicken-accent" cx="50" cy="40" rx="6" ry="12"/>
+  
+  <!-- Head -->
+  <circle class="chicken-body" cx="32" cy="22" r="14"/>
+  
+  <!-- Comb (red crown) -->
+  <path class="chicken-comb" d="M24,10 Q26,4 30,8 Q32,2 34,8 Q38,4 40,10 L40,14 L24,14 Z"/>
+  
+  <!-- Eyes -->
+  <circle class="chicken-eye" cx="26" cy="20" r="3"/>
+  <circle class="chicken-eye" cx="38" cy="20" r="3"/>
+  <circle fill="#FFF" cx="27" cy="19" r="1"/>
+  <circle fill="#FFF" cx="39" cy="19" r="1"/>
+  
+  <!-- Beak -->
+  <polygon class="chicken-beak" points="32,24 40,28 32,32 24,28"/>
+  <polygon fill="#E67E22" points="32,28 38,28 32,32 26,28"/>
+  
+  <!-- Wattle -->
+  <ellipse class="chicken-comb" cx="32" cy="34" rx="3" ry="5"/>
+</svg>

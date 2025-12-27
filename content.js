@@ -11,7 +11,7 @@ const CONFIG = {
     MARGIN: 20,
     PET_SIZE: 80, // Increased for better cat visibility
     GHOST_HOVER_DELAY: 2000,
-    PETS: ['cat', 'robot', 'blob'],
+    PETS: ['cat', 'robot', 'chicken'],
     WALK_SPEED: 1.5, // pixels per frame
     WALK_INTERVAL: 50, // ms between walk steps
     WALK_DURATION: { min: 2000, max: 5000 }, // random walk duration
@@ -736,155 +736,243 @@ class CodeCompanion {
 
     getPetSVG(pet) {
         const svgs = {
-            // Enhanced realistic cat with legs for walking
-            cat: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80">
-        <!-- Shadow -->
-        <ellipse fill="rgba(0,0,0,0.1)" cx="40" cy="72" rx="22" ry="5"/>
+            // SEGMENTED CAT - Quadrupedal with animatable parts
+            cat: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80" class="cc-pet-cat">
+        <!-- Dynamic Shadow (scales during jump) -->
+        <ellipse class="cc-shadow" fill="rgba(0,0,0,0.15)" cx="40" cy="74" rx="24" ry="5"/>
         
-        <!-- Tail -->
-        <path fill="none" stroke="#E8A060" stroke-width="6" stroke-linecap="round" 
-              d="M58,52 Q72,45 68,32" class="cc-tail"/>
-        
-        <!-- Back legs -->
-        <ellipse fill="#D4915A" cx="52" cy="62" rx="6" ry="10"/>
-        <ellipse fill="#D4915A" cx="28" cy="62" rx="6" ry="10"/>
-        
-        <!-- Body -->
-        <ellipse fill="#FFB347" cx="40" cy="48" rx="22" ry="16"/>
-        
-        <!-- Front legs -->
-        <rect fill="#FFB347" x="24" y="52" width="8" height="16" rx="4"/>
-        <rect fill="#FFB347" x="48" y="52" width="8" height="16" rx="4"/>
-        
-        <!-- Paws -->
-        <ellipse fill="#FFCC99" cx="28" cy="68" rx="5" ry="3"/>
-        <ellipse fill="#FFCC99" cx="52" cy="68" rx="5" ry="3"/>
-        
-        <!-- Head -->
-        <circle fill="#FFB347" cx="40" cy="28" r="20"/>
-        
-        <!-- Ears -->
-        <polygon fill="#FFB347" points="24,18 18,2 32,12"/>
-        <polygon fill="#FFB347" points="56,18 62,2 48,12"/>
-        <polygon fill="#FFCC99" points="25,16 21,6 30,13"/>
-        <polygon fill="#FFCC99" points="55,16 59,6 50,13"/>
-        
-        <!-- Face -->
-        <!-- Eyes -->
-        <ellipse fill="#333" cx="33" cy="26" rx="4" ry="5"/>
-        <ellipse fill="#333" cx="47" cy="26" rx="4" ry="5"/>
-        <ellipse fill="#4A4" cx="33" cy="26" rx="3" ry="4"/>
-        <ellipse fill="#4A4" cx="47" cy="26" rx="3" ry="4"/>
-        <circle fill="#222" cx="33" cy="26" r="2"/>
-        <circle fill="#222" cx="47" cy="26" r="2"/>
-        <circle fill="#FFF" cx="34" cy="24" r="1.5"/>
-        <circle fill="#FFF" cx="48" cy="24" r="1.5"/>
-        
-        <!-- Nose -->
-        <ellipse fill="#FF8888" cx="40" cy="34" rx="3" ry="2.5"/>
-        
-        <!-- Mouth -->
-        <path fill="none" stroke="#333" stroke-width="1.5" stroke-linecap="round"
-              d="M40,36 Q40,40 36,41"/>
-        <path fill="none" stroke="#333" stroke-width="1.5" stroke-linecap="round"
-              d="M40,36 Q40,40 44,41"/>
-        
-        <!-- Whiskers -->
-        <g stroke="#444" stroke-width="1" opacity="0.7">
-          <line x1="12" y1="30" x2="26" y2="32"/>
-          <line x1="12" y1="35" x2="26" y2="35"/>
-          <line x1="14" y1="40" x2="26" y2="38"/>
-          <line x1="54" y1="32" x2="68" y2="30"/>
-          <line x1="54" y1="35" x2="68" y2="35"/>
-          <line x1="54" y1="38" x2="66" y2="40"/>
+        <!-- TAIL (animatable with sine wave) -->
+        <g class="cc-cat-tail" style="transform-origin: 56px 48px;">
+          <path fill="none" stroke="#E8A060" stroke-width="5" stroke-linecap="round" 
+                d="M56,48 Q68,42 72,30 Q74,24 70,20"/>
+          <circle fill="#D4915A" cx="70" cy="20" r="4"/>
         </g>
         
-        <!-- Chest fluff -->
-        <ellipse fill="#FFE4C4" cx="40" cy="45" rx="8" ry="6"/>
+        <!-- BACK LEFT LEG -->
+        <g class="cc-cat-leg-bl" style="transform-origin: 28px 52px;">
+          <rect fill="#D4915A" x="24" y="52" width="8" height="18" rx="4"/>
+          <ellipse fill="#FFCC99" cx="28" cy="70" rx="5" ry="3"/>
+        </g>
+        
+        <!-- BACK RIGHT LEG -->
+        <g class="cc-cat-leg-br" style="transform-origin: 48px 52px;">
+          <rect fill="#D4915A" x="44" y="52" width="8" height="18" rx="4"/>
+          <ellipse fill="#FFCC99" cx="48" cy="70" rx="5" ry="3"/>
+        </g>
+        
+        <!-- BODY (torso) -->
+        <ellipse class="cc-cat-body" fill="#FFB347" cx="40" cy="48" rx="22" ry="14"/>
+        <ellipse fill="#FFE4C4" cx="40" cy="52" rx="10" ry="6" opacity="0.7"/>
+        
+        <!-- FRONT LEFT LEG -->
+        <g class="cc-cat-leg-fl" style="transform-origin: 30px 50px;">
+          <rect fill="#FFB347" x="26" y="50" width="8" height="20" rx="4"/>
+          <ellipse fill="#FFCC99" cx="30" cy="70" rx="5" ry="3"/>
+        </g>
+        
+        <!-- FRONT RIGHT LEG -->
+        <g class="cc-cat-leg-fr" style="transform-origin: 50px 50px;">
+          <rect fill="#FFB347" x="46" y="50" width="8" height="20" rx="4"/>
+          <ellipse fill="#FFCC99" cx="50" cy="70" rx="5" ry="3"/>
+        </g>
+        
+        <!-- HEAD -->
+        <g class="cc-cat-head">
+          <circle fill="#FFB347" cx="40" cy="28" r="20"/>
+          
+          <!-- Ears -->
+          <polygon fill="#FFB347" points="22,18 16,0 32,12"/>
+          <polygon fill="#FFB347" points="58,18 64,0 48,12"/>
+          <polygon fill="#FFCC99" points="23,15 19,4 29,12"/>
+          <polygon fill="#FFCC99" points="57,15 61,4 51,12"/>
+          
+          <!-- Eyes (animated during reactions) -->
+          <g class="cc-cat-eyes">
+            <ellipse fill="#333" cx="33" cy="26" rx="4" ry="5"/>
+            <ellipse fill="#333" cx="47" cy="26" rx="4" ry="5"/>
+            <ellipse fill="#6B6" cx="33" cy="26" rx="3" ry="4"/>
+            <ellipse fill="#6B6" cx="47" cy="26" rx="3" ry="4"/>
+            <circle fill="#222" cx="33" cy="26" r="2"/>
+            <circle fill="#222" cx="47" cy="26" r="2"/>
+            <circle fill="#FFF" cx="34" cy="24" r="1.5"/>
+            <circle fill="#FFF" cx="48" cy="24" r="1.5"/>
+          </g>
+          
+          <!-- Nose -->
+          <ellipse fill="#FF8888" cx="40" cy="34" rx="3" ry="2.5"/>
+          
+          <!-- Mouth -->
+          <path fill="none" stroke="#333" stroke-width="1.5" stroke-linecap="round" d="M40,36 Q38,40 35,40"/>
+          <path fill="none" stroke="#333" stroke-width="1.5" stroke-linecap="round" d="M40,36 Q42,40 45,40"/>
+          
+          <!-- Whiskers -->
+          <g stroke="#555" stroke-width="1" opacity="0.6">
+            <line x1="10" y1="30" x2="26" y2="32"/>
+            <line x1="10" y1="35" x2="26" y2="35"/>
+            <line x1="12" y1="40" x2="26" y2="38"/>
+            <line x1="54" y1="32" x2="70" y2="30"/>
+            <line x1="54" y1="35" x2="70" y2="35"/>
+            <line x1="54" y1="38" x2="68" y2="40"/>
+          </g>
+        </g>
       </svg>`,
 
-            robot: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80">
-        <!-- Shadow -->
-        <ellipse fill="rgba(0,0,0,0.1)" cx="40" cy="74" rx="18" ry="4"/>
+            // SEGMENTED ROBOT - Mechanical with wheels and LEDs
+            robot: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80" class="cc-pet-robot">
+        <!-- Dynamic Shadow -->
+        <ellipse class="cc-shadow" fill="rgba(0,0,0,0.15)" cx="40" cy="76" rx="20" ry="4"/>
         
-        <!-- Legs -->
-        <rect fill="#4A90D9" x="26" y="58" width="10" height="14" rx="3"/>
-        <rect fill="#4A90D9" x="44" y="58" width="10" height="14" rx="3"/>
-        <rect fill="#3478C2" x="24" y="70" width="14" height="6" rx="3"/>
-        <rect fill="#3478C2" x="42" y="70" width="14" height="6" rx="3"/>
+        <!-- WHEELS/TRACKS (for rolling animation) -->
+        <g class="cc-robot-wheels">
+          <rect fill="#2C3E50" x="18" y="68" width="18" height="10" rx="5"/>
+          <rect fill="#2C3E50" x="44" y="68" width="18" height="10" rx="5"/>
+          <!-- Wheel details -->
+          <circle fill="#34495E" cx="23" cy="73" r="3"/>
+          <circle fill="#34495E" cx="31" cy="73" r="3"/>
+          <circle fill="#34495E" cx="49" cy="73" r="3"/>
+          <circle fill="#34495E" cx="57" cy="73" r="3"/>
+        </g>
         
-        <!-- Body -->
-        <rect fill="#5DADE2" x="22" y="38" width="36" height="24" rx="6"/>
-        <rect fill="#3498DB" x="28" y="44" width="24" height="14" rx="4"/>
+        <!-- BODY -->
+        <g class="cc-robot-body">
+          <rect fill="#5DADE2" x="20" y="38" width="40" height="32" rx="6"/>
+          <rect fill="#3498DB" x="26" y="44" width="28" height="22" rx="4"/>
+          
+          <!-- Chest Panel with LEDs -->
+          <g class="cc-robot-leds">
+            <circle class="cc-led cc-led-1" fill="#2ECC71" cx="34" cy="52" r="4">
+              <animate attributeName="opacity" values="1;0.4;1" dur="0.8s" repeatCount="indefinite"/>
+            </circle>
+            <circle class="cc-led cc-led-2" fill="#E74C3C" cx="40" cy="52" r="4">
+              <animate attributeName="opacity" values="0.4;1;0.4" dur="0.8s" repeatCount="indefinite"/>
+            </circle>
+            <circle class="cc-led cc-led-3" fill="#F1C40F" cx="46" cy="52" r="4">
+              <animate attributeName="opacity" values="1;0.4;1" dur="0.8s" repeatCount="indefinite" begin="0.4s"/>
+            </circle>
+          </g>
+          
+          <!-- Power core -->
+          <rect fill="#1ABC9C" x="36" y="58" width="8" height="6" rx="2" opacity="0.9"/>
+        </g>
         
-        <!-- Chest lights -->
-        <circle fill="#2ECC71" cx="34" cy="51" r="3"/>
-        <circle fill="#E74C3C" cx="40" cy="51" r="3"/>
-        <circle fill="#F1C40F" cx="46" cy="51" r="3"/>
+        <!-- ARMS (animatable) -->
+        <g class="cc-robot-arm-l" style="transform-origin: 17px 44px;">
+          <rect fill="#4A90D9" x="8" y="42" width="12" height="20" rx="4"/>
+          <circle fill="#5DADE2" cx="14" cy="64" r="6"/>
+          <circle fill="#3498DB" cx="14" cy="64" r="3"/>
+        </g>
+        <g class="cc-robot-arm-r" style="transform-origin: 63px 44px;">
+          <rect fill="#4A90D9" x="60" y="42" width="12" height="20" rx="4"/>
+          <circle fill="#5DADE2" cx="66" cy="64" r="6"/>
+          <circle fill="#3498DB" cx="66" cy="64" r="3"/>
+        </g>
         
-        <!-- Arms -->
-        <rect fill="#4A90D9" x="12" y="42" width="10" height="16" rx="4"/>
-        <rect fill="#4A90D9" x="58" y="42" width="10" height="16" rx="4"/>
-        <circle fill="#5DADE2" cx="17" cy="60" r="5"/>
-        <circle fill="#5DADE2" cx="63" cy="60" r="5"/>
+        <!-- NECK -->
+        <rect fill="#3478C2" x="34" y="30" width="12" height="10" rx="2"/>
         
-        <!-- Neck -->
-        <rect fill="#3478C2" x="34" y="32" width="12" height="8" rx="2"/>
-        
-        <!-- Head -->
-        <rect fill="#5DADE2" x="20" y="8" width="40" height="28" rx="8"/>
-        
-        <!-- Face screen -->
-        <rect fill="#2C3E50" x="26" y="14" width="28" height="16" rx="4"/>
-        
-        <!-- Eyes -->
-        <rect fill="#3498DB" x="30" y="18" width="8" height="8" rx="2"/>
-        <rect fill="#3498DB" x="42" y="18" width="8" height="8" rx="2"/>
-        <rect fill="#FFF" x="32" y="19" width="3" height="3" rx="1"/>
-        <rect fill="#FFF" x="44" y="19" width="3" height="3" rx="1"/>
-        
-        <!-- Antenna -->
-        <line stroke="#3478C2" stroke-width="3" x1="40" y1="8" x2="40" y2="0"/>
-        <circle fill="#E74C3C" cx="40" cy="0" r="4">
-          <animate attributeName="opacity" values="1;0.3;1" dur="1s" repeatCount="indefinite"/>
-        </circle>
-        
-        <!-- Ears -->
-        <rect fill="#4A90D9" x="14" y="16" width="6" height="12" rx="2"/>
-        <rect fill="#4A90D9" x="60" y="16" width="6" height="12" rx="2"/>
+        <!-- HEAD (spins during reaction) -->
+        <g class="cc-robot-head" style="transform-origin: 40px 20px;">
+          <rect fill="#5DADE2" x="18" y="4" width="44" height="30" rx="8"/>
+          
+          <!-- Face screen -->
+          <rect fill="#2C3E50" x="24" y="10" width="32" height="18" rx="4"/>
+          
+          <!-- Eyes (LED style) -->
+          <g class="cc-robot-eyes">
+            <rect fill="#00D4FF" x="28" y="14" width="10" height="10" rx="2">
+              <animate attributeName="fill" values="#00D4FF;#00FF88;#00D4FF" dur="2s" repeatCount="indefinite"/>
+            </rect>
+            <rect fill="#00D4FF" x="42" y="14" width="10" height="10" rx="2">
+              <animate attributeName="fill" values="#00D4FF;#00FF88;#00D4FF" dur="2s" repeatCount="indefinite"/>
+            </rect>
+            <rect fill="#FFF" x="30" y="15" width="4" height="4" rx="1"/>
+            <rect fill="#FFF" x="44" y="15" width="4" height="4" rx="1"/>
+          </g>
+          
+          <!-- Antenna -->
+          <line stroke="#3478C2" stroke-width="3" x1="40" y1="4" x2="40" y2="-4"/>
+          <circle class="cc-robot-antenna" fill="#E74C3C" cx="40" cy="-6" r="5">
+            <animate attributeName="opacity" values="1;0.2;1" dur="0.5s" repeatCount="indefinite"/>
+          </circle>
+          
+          <!-- Side panels -->
+          <rect fill="#4A90D9" x="12" y="12" width="6" height="14" rx="2"/>
+          <rect fill="#4A90D9" x="62" y="12" width="6" height="14" rx="2"/>
+        </g>
       </svg>`,
 
-            blob: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80">
-        <!-- Shadow -->
-        <ellipse fill="rgba(0,0,0,0.1)" cx="40" cy="72" rx="28" ry="6"/>
+            // NEW CHICKEN - Replaces blob, with head-bob animation
+            chicken: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80" class="cc-pet-chicken">
+        <!-- Dynamic Shadow -->
+        <ellipse class="cc-shadow" fill="rgba(0,0,0,0.12)" cx="40" cy="76" rx="22" ry="4"/>
         
-        <!-- Blob body with wobble effect -->
-        <ellipse fill="#E090E0" cx="40" cy="70" rx="30" ry="8"/>
-        <ellipse fill="#E8A0E8" cx="40" cy="44" rx="32" ry="28"/>
+        <!-- EGG (appears during click reaction) -->
+        <g class="cc-chicken-egg" style="opacity: 0;">
+          <ellipse fill="#FFF8E7" cx="58" cy="72" rx="6" ry="8"/>
+          <ellipse fill="#FFFDF5" cx="56" cy="69" rx="3" ry="4" opacity="0.7"/>
+        </g>
         
-        <!-- Highlight -->
-        <ellipse fill="#F0C0F0" cx="28" cy="32" rx="10" ry="8" opacity="0.6"/>
-        <ellipse fill="#F8D8F8" cx="24" cy="28" rx="4" ry="3" opacity="0.8"/>
+        <!-- FEET -->
+        <g class="cc-chicken-feet">
+          <g class="cc-chicken-foot-l" style="transform-origin: 32px 72px;">
+            <rect fill="#F39C12" x="28" y="68" width="8" height="8" rx="2"/>
+            <path fill="#E67E22" d="M26,76 L30,72 L34,76 L38,72 L36,76 L32,80 L28,76 Z"/>
+          </g>
+          <g class="cc-chicken-foot-r" style="transform-origin: 48px 72px;">
+            <rect fill="#F39C12" x="44" y="68" width="8" height="8" rx="2"/>
+            <path fill="#E67E22" d="M42,76 L46,72 L50,76 L54,72 L52,76 L48,80 L44,76 Z"/>
+          </g>
+        </g>
         
-        <!-- Eyes -->
-        <ellipse fill="#FFF" cx="30" cy="42" rx="8" ry="10"/>
-        <ellipse fill="#FFF" cx="50" cy="42" rx="8" ry="10"/>
-        <ellipse fill="#333" cx="32" cy="44" rx="5" ry="6"/>
-        <ellipse fill="#333" cx="52" cy="44" rx="5" ry="6"/>
-        <circle fill="#FFF" cx="34" cy="42" r="2"/>
-        <circle fill="#FFF" cx="54" cy="42" r="2"/>
+        <!-- BODY (plump and round) -->
+        <g class="cc-chicken-body">
+          <ellipse fill="#FFF5E6" cx="40" cy="52" rx="24" ry="20"/>
+          <ellipse fill="#FFFAF0" cx="40" cy="56" rx="16" ry="12" opacity="0.8"/>
+          
+          <!-- Wing Left -->
+          <g class="cc-chicken-wing-l" style="transform-origin: 18px 50px;">
+            <ellipse fill="#F5DEB3" cx="18" cy="50" rx="8" ry="14"/>
+            <ellipse fill="#EED9B6" cx="16" cy="54" rx="5" ry="10"/>
+          </g>
+          
+          <!-- Wing Right -->
+          <g class="cc-chicken-wing-r" style="transform-origin: 62px 50px;">
+            <ellipse fill="#F5DEB3" cx="62" cy="50" rx="8" ry="14"/>
+            <ellipse fill="#EED9B6" cx="64" cy="54" rx="5" ry="10"/>
+          </g>
+          
+          <!-- Tail feathers -->
+          <g class="cc-chicken-tail">
+            <ellipse fill="#8B4513" cx="66" cy="42" rx="6" ry="10" transform="rotate(30 66 42)"/>
+            <ellipse fill="#A0522D" cx="68" cy="46" rx="5" ry="8" transform="rotate(40 68 46)"/>
+            <ellipse fill="#D2691E" cx="64" cy="38" rx="4" ry="8" transform="rotate(20 64 38)"/>
+          </g>
+        </g>
         
-        <!-- Blush -->
-        <ellipse fill="#FFB6C1" cx="20" cy="52" rx="6" ry="4" opacity="0.5"/>
-        <ellipse fill="#FFB6C1" cx="60" cy="52" rx="6" ry="4" opacity="0.5"/>
-        
-        <!-- Smile -->
-        <path fill="none" stroke="#333" stroke-width="3" stroke-linecap="round"
-              d="M30,58 Q40,68 50,58"/>
-        
-        <!-- Little arms -->
-        <ellipse fill="#D080D0" cx="10" cy="48" rx="8" ry="6"/>
-        <ellipse fill="#D080D0" cx="70" cy="48" rx="8" ry="6"/>
+        <!-- HEAD (bobs during walk) -->
+        <g class="cc-chicken-head" style="transform-origin: 40px 28px;">
+          <circle fill="#FFF5E6" cx="40" cy="28" r="16"/>
+          
+          <!-- Comb (red crown) -->
+          <path fill="#E74C3C" d="M32,14 Q34,8 38,12 Q40,6 42,12 Q46,8 48,14 L48,18 L32,18 Z"/>
+          
+          <!-- Eyes -->
+          <g class="cc-chicken-eyes">
+            <circle fill="#333" cx="34" cy="26" r="4"/>
+            <circle fill="#333" cx="46" cy="26" r="4"/>
+            <circle fill="#FFF" cx="35" cy="25" r="1.5"/>
+            <circle fill="#FFF" cx="47" cy="25" r="1.5"/>
+          </g>
+          
+          <!-- Beak -->
+          <g class="cc-chicken-beak">
+            <polygon fill="#F39C12" points="40,30 48,34 40,38 32,34"/>
+            <polygon fill="#E67E22" points="40,34 46,34 40,38 34,34"/>
+          </g>
+          
+          <!-- Wattle (red dangly bit) -->
+          <ellipse fill="#E74C3C" cx="40" cy="40" rx="4" ry="6"/>
+        </g>
       </svg>`
         };
         return svgs[pet] || svgs.cat;
@@ -950,25 +1038,212 @@ class CodeCompanion {
         50% { transform: translateY(-3px) scale(1.02); }
       }
 
-      /* WALKING - Bounce walk */
+      /* WALKING - Base bounce (fallback) */
       .cc-pet-wrapper[data-state="walking"] .cc-pet {
-        animation: cc-walk 0.3s ease-in-out infinite;
+        animation: cc-walk-base 0.3s ease-in-out infinite;
       }
 
-      @keyframes cc-walk {
-        0%, 100% { transform: translateY(0) rotate(-2deg); }
-        50% { transform: translateY(-4px) rotate(2deg); }
+      @keyframes cc-walk-base {
+        0%, 100% { transform: translateY(0) rotate(-1deg); }
+        50% { transform: translateY(-3px) rotate(1deg); }
       }
 
-      /* Tail wag for walking cat */
-      .cc-pet-wrapper[data-state="walking"] .cc-tail {
-        animation: cc-tail-wag 0.4s ease-in-out infinite;
-        transform-origin: 58px 52px;
+      /* ========================================
+         CAT - Quadrupedal Walk Cycle
+         ======================================== */
+      
+      /* Cat tail wag (sine wave) */
+      .cc-pet-wrapper[data-state="walking"] .cc-cat-tail,
+      .cc-pet-wrapper[data-state="idle"] .cc-cat-tail {
+        animation: cc-cat-tail-wag 0.8s ease-in-out infinite;
       }
 
-      @keyframes cc-tail-wag {
-        0%, 100% { transform: rotate(-10deg); }
-        50% { transform: rotate(10deg); }
+      @keyframes cc-cat-tail-wag {
+        0%, 100% { transform: rotate(-15deg); }
+        50% { transform: rotate(15deg); }
+      }
+
+      /* Cat front left leg */
+      .cc-pet-wrapper[data-state="walking"] .cc-cat-leg-fl {
+        animation: cc-cat-leg-front 0.4s ease-in-out infinite;
+      }
+
+      /* Cat back right leg (diagonal pair with front left) */
+      .cc-pet-wrapper[data-state="walking"] .cc-cat-leg-br {
+        animation: cc-cat-leg-front 0.4s ease-in-out infinite;
+      }
+
+      @keyframes cc-cat-leg-front {
+        0%, 100% { transform: rotate(-15deg); }
+        50% { transform: rotate(15deg); }
+      }
+
+      /* Cat front right leg */
+      .cc-pet-wrapper[data-state="walking"] .cc-cat-leg-fr {
+        animation: cc-cat-leg-back 0.4s ease-in-out infinite;
+      }
+
+      /* Cat back left leg (diagonal pair with front right) */
+      .cc-pet-wrapper[data-state="walking"] .cc-cat-leg-bl {
+        animation: cc-cat-leg-back 0.4s ease-in-out infinite;
+      }
+
+      @keyframes cc-cat-leg-back {
+        0%, 100% { transform: rotate(15deg); }
+        50% { transform: rotate(-15deg); }
+      }
+
+      /* Cat jump reaction (startled hop) */
+      .cc-pet-wrapper[data-state="interact"] .cc-pet-cat {
+        animation: cc-cat-jump 0.6s ease-out;
+      }
+
+      .cc-pet-wrapper[data-state="interact"] .cc-pet-cat .cc-shadow {
+        animation: cc-shadow-shrink 0.6s ease-out;
+      }
+
+      @keyframes cc-cat-jump {
+        0% { transform: translateY(0) scale(1); }
+        15% { transform: translateY(0) scaleY(0.85) scaleX(1.1); }
+        35% { transform: translateY(-25px) scaleY(1.15) scaleX(0.9); }
+        55% { transform: translateY(-20px) scale(1); }
+        75% { transform: translateY(0) scaleY(0.9) scaleX(1.05); }
+        100% { transform: translateY(0) scale(1); }
+      }
+
+      @keyframes cc-shadow-shrink {
+        0%, 100% { transform: scale(1); opacity: 0.15; }
+        35% { transform: scale(0.5); opacity: 0.08; }
+      }
+
+      /* ========================================
+         ROBOT - Mechanical Movement
+         ======================================== */
+
+      /* Robot wheel rotation during walk */
+      .cc-pet-wrapper[data-state="walking"] .cc-robot-wheels circle {
+        animation: cc-robot-wheel-spin 0.3s linear infinite;
+      }
+
+      @keyframes cc-robot-wheel-spin {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+
+      /* Robot arm swing while walking */
+      .cc-pet-wrapper[data-state="walking"] .cc-robot-arm-l {
+        animation: cc-robot-arm 0.5s ease-in-out infinite;
+      }
+      .cc-pet-wrapper[data-state="walking"] .cc-robot-arm-r {
+        animation: cc-robot-arm 0.5s ease-in-out infinite reverse;
+      }
+
+      @keyframes cc-robot-arm {
+        0%, 100% { transform: rotate(-5deg); }
+        50% { transform: rotate(5deg); }
+      }
+
+      /* Robot spin reaction (360° head spin + LED flash) */
+      .cc-pet-wrapper[data-state="interact"] .cc-pet-robot .cc-robot-head {
+        animation: cc-robot-head-spin 0.8s ease-in-out;
+      }
+
+      @keyframes cc-robot-head-spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+
+      /* Robot LED flash on interact */
+      .cc-pet-wrapper[data-state="interact"] .cc-pet-robot .cc-led {
+        animation: cc-robot-led-flash 0.15s linear infinite;
+      }
+
+      @keyframes cc-robot-led-flash {
+        0%, 100% { opacity: 1; filter: brightness(2); }
+        50% { opacity: 0.3; filter: brightness(1); }
+      }
+
+      /* Robot body shake (malfunction twitch) */
+      .cc-pet-wrapper[data-state="interact"] .cc-pet-robot {
+        animation: cc-robot-twitch 0.1s linear infinite;
+      }
+
+      @keyframes cc-robot-twitch {
+        0%, 100% { transform: translateX(0); }
+        25% { transform: translateX(-2px) rotate(-1deg); }
+        75% { transform: translateX(2px) rotate(1deg); }
+      }
+
+      /* ========================================
+         CHICKEN - Head Bob & Wing Flap
+         ======================================== */
+
+      /* Chicken head bob during walk */
+      .cc-pet-wrapper[data-state="walking"] .cc-chicken-head {
+        animation: cc-chicken-head-bob 0.25s ease-in-out infinite;
+      }
+
+      @keyframes cc-chicken-head-bob {
+        0%, 100% { transform: translateX(0); }
+        50% { transform: translateX(6px); }
+      }
+
+      /* Chicken feet stepping */
+      .cc-pet-wrapper[data-state="walking"] .cc-chicken-foot-l {
+        animation: cc-chicken-step 0.25s ease-in-out infinite;
+      }
+      .cc-pet-wrapper[data-state="walking"] .cc-chicken-foot-r {
+        animation: cc-chicken-step 0.25s ease-in-out infinite 0.125s;
+      }
+
+      @keyframes cc-chicken-step {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-3px); }
+      }
+
+      /* Chicken wing flap reaction */
+      .cc-pet-wrapper[data-state="interact"] .cc-chicken-wing-l {
+        animation: cc-chicken-flap-l 0.15s ease-in-out 4;
+      }
+      .cc-pet-wrapper[data-state="interact"] .cc-chicken-wing-r {
+        animation: cc-chicken-flap-r 0.15s ease-in-out 4;
+      }
+
+      @keyframes cc-chicken-flap-l {
+        0%, 100% { transform: rotate(0deg) translateY(0); }
+        50% { transform: rotate(-35deg) translateY(-8px); }
+      }
+
+      @keyframes cc-chicken-flap-r {
+        0%, 100% { transform: rotate(0deg) translateY(0); }
+        50% { transform: rotate(35deg) translateY(-8px); }
+      }
+
+      /* Chicken hop + egg laying */
+      .cc-pet-wrapper[data-state="interact"] .cc-pet-chicken {
+        animation: cc-chicken-hop 0.6s ease-out;
+      }
+
+      @keyframes cc-chicken-hop {
+        0% { transform: translateY(0); }
+        30% { transform: translateY(-15px); }
+        50% { transform: translateY(-10px); }
+        70% { transform: translateY(0); }
+        85% { transform: translateY(-3px); }
+        100% { transform: translateY(0); }
+      }
+
+      /* Egg appear animation */
+      .cc-pet-wrapper[data-state="interact"] .cc-chicken-egg {
+        animation: cc-chicken-egg-appear 1.5s ease-out forwards;
+      }
+
+      @keyframes cc-chicken-egg-appear {
+        0% { opacity: 0; transform: translateY(-10px) scale(0); }
+        20% { opacity: 1; transform: translateY(0) scale(1.1); }
+        30% { transform: translateY(0) scale(1); }
+        80% { opacity: 1; }
+        100% { opacity: 0; transform: translateY(0) scale(0.8); }
       }
 
       /* INTERACT - Bounce */
